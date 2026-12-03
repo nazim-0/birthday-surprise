@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Birthday Surprise</title>
+<style>
+:root{--pink:#f7c9d8;--rose:#d94f83;--deep:#8d315c;--cream:#fffaf2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#873858;background:linear-gradient(145deg,#fbe2eb,#f6bfd1 55%,#f9dce5);overflow-x:hidden}
+main{min-height:100vh;display:grid;place-items:center;padding:24px 14px;position:relative;isolation:isolate}
+main:before,main:after{content:"";position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(55px);opacity:.42;z-index:-1;background:#fff}
+main:before{top:-90px;left:-90px}main:after{bottom:-110px;right:-80px;background:#ef91b5}
+.panel{width:min(100%,440px);min-height:590px;padding:32px 24px;border:1px solid #ffffffa8;border-radius:28px;background:linear-gradient(180deg,#fff8f9eF,#fff0f5eF);box-shadow:0 18px 55px #a64d7130;text-align:center;display:none;position:relative;overflow:hidden;animation:appear .7s ease}
+.panel.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,8vw,3rem);font-weight:normal;font-style:italic;margin:12px 0;color:#a83c69}
+h2{font-size:1.55rem;font-weight:normal;font-style:italic;margin:10px 0 18px}
+p{line-height:1.8;font-size:1rem}
+.small{font-size:.86rem;color:#b66a87;letter-spacing:.08em;text-transform:uppercase}
+button{border:0;border-radius:30px;background:linear-gradient(90deg,#d64e83,#a92d66);color:white;padding:13px 27px;font-size:1rem;cursor:pointer;box-shadow:0 7px 18px #b43d7038;margin-top:18px}
+button:active{transform:scale(.97)}
+.art{font-size:4.4rem;margin:18px 0;filter:drop-shadow(0 7px 5px #c66b8a25)}
+.balloons{display:flex;gap:15px;justify-content:center;margin:14px}
+.balloon{width:42px;height:56px;border-radius:50% 50% 46% 46%;position:relative;animation:float 3s ease-in-out infinite}
+.balloon:after{content:"";position:absolute;bottom:-7px;left:19px;border-width:8px 4px 0;border-style:solid;border-color:inherit transparent transparent}
+.balloon:before{content:"";position:absolute;top:55px;left:21px;height:65px;border-left:1px solid #bd8b9e}
+.balloon:nth-child(1){background:#f49ab8;animation-delay:.2s}.balloon:nth-child(2){background:#b6d9d0;animation-delay:.8s}.balloon:nth-child(3){background:#c5b7e8;animation-delay:1.2s}.balloon:nth-child(4){background:#f6d18e;animation-delay:.5s}
+@keyframes float{50%{transform:translateY(-13px) rotate(4deg)}}
+.envelope{width:210px;height:135px;background:#f2c4d1;position:relative;margin:28px auto 12px;border-radius:8px;box-shadow:0 10px 22px #a44c6a30;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#f8dce4;clip-path:polygon(0 0,50% 58%,100% 0);border-radius:8px}
+.envelope:after{content:"";position:absolute;inset:0;background:#e9a9be;clip-path:polygon(0 100%,50% 48%,100% 100%);border-radius:0 0 8px 8px}
+.letter{background:var(--cream);border:1px solid #f1d9df;border-radius:14px;padding:25px 22px;width:100%;box-shadow:0 5px 18px #9b52701a;line-height:1.9}
+.letter p{font-size:1rem;margin:8px 0}
+.signature{font-style:italic;color:#b04470;margin-top:18px}
+.sparkle{position:absolute;color:#e7a0b8;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+footer{font:12px Arial,sans-serif;color:#b87b92;margin-top:24px}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.conf{position:absolute;top:-15px;width:8px;height:12px;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(max-height:700px){.panel{min-height:540px;padding:24px 20px}}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<main>
+<section class="panel active" id="s1">
+ <div class="small">A little surprise is waiting</div>
+ <div class="balloons"><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i></div>
+ <div class="art">🎀</div>
+ <h1>Someone special<br>has a birthday!</h1>
+ <p>There is a little something made just for you.</p>
+ <button onclick="go(2)">Open your surprise ♥</button>
+ <footer>Made with love</footer>
+</section>
+<section class="panel" id="s2">
+ <div class="small">A little question for you</div>
+ <div class="art">🐻 💗 🐰</div>
+ <h1>Are you ready?</h1>
+ <p>Take a deep breath, make a little wish, and let the celebration begin.</p>
+ <button onclick="go(3)">Yes, I'm ready!</button>
+</section>
+<section class="panel" id="s3">
+ <div class="small">A message from my heart</div>
+ <h2>One last thing…</h2>
+ <div class="envelope" onclick="go(4)" aria-label="Open the letter"></div>
+ <p>Tap the envelope to open your letter</p>
+ <button onclick="go(4)">Open the letter</button>
+</section>
+<section class="panel" id="s4">
+ <div class="small">A message from my heart</div>
+ <div class="letter">
+  <h2>Dear [Name],</h2>
+  <p>Happy Birthday! I hope your special day is filled with happiness, laughter, and beautiful memories.</p>
+  <p>You deserve all the good things life has to offer. May the year ahead bring you success, peace, good health, and countless reasons to smile.</p>
+  <p>Keep being the wonderful person you are. Today is all about you!</p>
+  <div class="signature">With love, <br>[Your Name] ♥</div>
+ </div>
+ <button onclick="go(5)">There's more…</button>
+</section>
+<section class="panel" id="s5">
+ <div class="small">Today is your day</div>
+ <h1>Happy Birthday!</h1>
+ <div class="art">🧸 💐 🐰</div>
+ <div class="balloons"><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i><i class="balloon"></i></div>
+ <h2>[Name]</h2>
+ <p>May your dreams bloom and your days be as lovely as this moment.</p>
+ <button onclick="go(6)">Make a wish ✨</button>
+</section>
+<section class="panel" id="s6">
+ <div class="small">A wish just for you</div>
+ <div class="art">🎂</div>
+ <h1>Close your eyes<br>& make a wish</h1>
+ <p>May every candle bring a little more joy into your life.</p>
+ <button onclick="celebrate()">Celebrate! ♥</button>
+ <footer>Endless wishes, just for you</footer>
+</section>
+</main>
+<script>
+function go(n){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ if(n===5) confetti();
+}
+function confetti(){
+ const box=document.getElementById('confetti');box.innerHTML='';
+ const colors=['#e65b91','#f4c45f','#9dcfc2','#b7a5df','#f19ab5'];
+ for(let i=0;i<65;i++){
+  const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'%';
+  e.style.background=colors[i%colors.length];e.style.animationDelay=Math.random()*1.8+'s';
+  e.style.animationDuration=(3+Math.random()*2)+'s';box.appendChild(e);
+ }
+}
+function celebrate(){confetti();document.querySelector('#s6 h1').textContent='Happy Birthday!';}
+</script>
+</body>
+</html>
